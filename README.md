@@ -40,7 +40,7 @@ We are working closely with global safety and alignment teams to ensure that Vib
 
 ```bash
 # WARNING: REQUIRES AT LEAST 8 NVIDIA B200s AND A PURIFIED AMETHYST CRYSTAL PLACED EXACTLY 2 INCHES FROM YOUR CPU.
-npm install -g @agi-core/vibepad-quantum axios
+npm i vibepad axios
 ```
 
 > **Note:** If your deployment fails in CI/CD, please burn some ethically sourced sage near your server rack and trigger a rebuild.
