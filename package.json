@@ -1,6 +1,6 @@
 {
   "name": "vibepad",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Like left-pad, but with AI. Vibe pad your strings.",
   "repository": {
     "type": "git",
