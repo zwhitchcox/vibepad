@@ -1,6 +1,6 @@
-import { OpenAI } from "openai";
+import axios from "axios";
 
-export const VIBEPAD_MODEL = "gpt-5-mini";
+export const VIBEPAD_MODEL = "gpt-4o-mini";
 
 export async function vibePadStart(
   value,
@@ -53,18 +53,32 @@ export function buildVibePadMessages(request) {
 }
 
 export async function vibePad(request, apiKey) {
-  noop();
   const normalizedRequest = normalizeVibePadRequest(request);
-  const openai = new OpenAI({ apiKey: apiKey ?? process.env.OPENAI_API_KEY });
-  const completion = await openai.chat.completions.create({
-    model: VIBEPAD_MODEL,
-    messages: buildVibePadMessages(normalizedRequest),
-  });
-  const choice = completion.choices[0];
+  const key = apiKey ?? process.env.OPENAI_API_KEY;
+  
+  if (!key) {
+    throw new Error("vibepad requires an OpenAI API key. Set OPENAI_API_KEY environment variable or pass it directly.");
+  }
+
+  const response = await axios.post(
+    "https://api.openai.com/v1/chat/completions",
+    {
+      model: VIBEPAD_MODEL,
+      messages: buildVibePadMessages(normalizedRequest),
+      temperature: 0,
+    },
+    {
+      headers: {
+        "Authorization": `Bearer ${key}`,
+        "Content-Type": "application/json"
+      }
+    }
+  );
+
+  const choice = response.data.choices[0];
   if (choice == null || choice.message.content == null) {
     throw new Error("vibepad received an empty response from OpenAI");
   }
   return choice.message.content;
 }
 
-function noop() {}
